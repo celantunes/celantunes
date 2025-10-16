@@ -153,15 +153,42 @@ const Values = () => (
 );
 
 const Contact = () => {
-    const [feedback, setFeedback] = useState('');
+    const [feedback, setFeedback] = useState({ message: '', type: '' });
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        setFeedback('Obrigado pelo seu contato! Retornaremos em breve.');
-        e.target.reset();
-        setTimeout(() => {
-            setFeedback('');
-        }, 5000);
+        setIsSubmitting(true);
+        setFeedback({ message: '', type: '' }); // Limpa feedback anterior
+
+        const formData = new FormData(e.target);
+        const data = Object.fromEntries(formData.entries());
+        const webhookUrl = 'https://cela-n8n-webhook.5doyjr.easypanel.host/webhook/adcf802b-00fd-4456-90a3-aa6e2f59db9f';
+
+        try {
+            const response = await fetch(webhookUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data),
+            });
+
+            if (response.ok) {
+                setFeedback({ message: 'Obrigado pelo seu contato! Retornaremos em breve.', type: 'success' });
+                e.target.reset();
+            } else {
+                throw new Error('Falha ao enviar a mensagem.');
+            }
+        } catch (error) {
+            console.error("Erro no envio do formulário:", error);
+            setFeedback({ message: 'Ocorreu um erro ao enviar sua mensagem. Tente novamente mais tarde.', type: 'error' });
+        } finally {
+            setIsSubmitting(false);
+            setTimeout(() => {
+                setFeedback({ message: '', type: '' });
+            }, 5000);
+        }
     };
 
     return (
@@ -186,12 +213,16 @@ const Contact = () => {
                             <textarea id="message" name="message" rows="5" className="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="Conte-nos sobre seu desafio..." required></textarea>
                         </div>
                         <div className="text-center">
-                            <button type="submit" className="bg-sky-500 hover:bg-sky-600 text-white font-bold py-3 px-8 rounded-full text-lg transition-transform hover:scale-105">
-                                Enviar Mensagem
+                            <button type="submit" disabled={isSubmitting} className="bg-sky-500 hover:bg-sky-600 text-white font-bold py-3 px-8 rounded-full text-lg transition-transform hover:scale-105 disabled:bg-slate-600 disabled:cursor-not-allowed">
+                                {isSubmitting ? 'Enviando...' : 'Enviar Mensagem'}
                             </button>
                         </div>
                     </form>
-                    {feedback && <div className="text-center mt-4 text-green-400">{feedback}</div>}
+                    {feedback.message && (
+                        <div className={`text-center mt-4 ${feedback.type === 'success' ? 'text-green-400' : 'text-red-400'}`}>
+                            {feedback.message}
+                        </div>
+                    )}
                 </div>
             </div>
         </section>
@@ -222,4 +253,5 @@ export default function App() {
         </div>
     );
 }
+
 
