@@ -152,31 +152,66 @@ const Values = () => (
     </section>
 );
 
+const countryCodes = [
+    { code: '+55', country: 'BR' }, { code: '+1', country: 'US' }, { code: '+44', country: 'GB' },
+    { code: '+351', country: 'PT' }, { code: '+49', country: 'DE' }, { code: '+33', country: 'FR' },
+    { code: '+39', country: 'IT' }, { code: '+81', country: 'JP' }, { code: '+86', country: 'CN' }
+];
+
 const Contact = () => {
     const [feedback, setFeedback] = useState({ message: '', type: '' });
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [countryCode, setCountryCode] = useState('+55');
+    const [whatsapp, setWhatsapp] = useState('');
+
+    const handleWhatsappChange = (e) => {
+        let digits = e.target.value.replace(/\D/g, '');
+        digits = digits.slice(0, 11);
+
+        if (digits.length === 0) {
+            setWhatsapp('');
+            return;
+        }
+        
+        // Aplica máscara de telefone brasileira (DDD + número)
+        let formatted = '';
+        const ddd = digits.slice(0, 2);
+        const firstPart = digits.slice(2, 7);
+        const secondPart = digits.slice(7, 11);
+
+        if (ddd) formatted += `(${ddd}`;
+        if (digits.length >= 3) formatted += `) ${firstPart}`;
+        else if (digits.length === 2) formatted += `)`;
+        if (secondPart) formatted += `-${secondPart}`;
+        
+        setWhatsapp(formatted);
+    };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         setIsSubmitting(true);
-        setFeedback({ message: '', type: '' }); // Limpa feedback anterior
+        setFeedback({ message: '', type: '' });
 
         const formData = new FormData(e.target);
         const data = Object.fromEntries(formData.entries());
+        
+        // Combina o código do país com o número do WhatsApp antes de enviar
+        data.whatsapp = `${countryCode} ${whatsapp}`;
+        
         const webhookUrl = 'https://cela-n8n-webhook.5doyjr.easypanel.host/webhook/adcf802b-00fd-4456-90a3-aa6e2f59db9f';
 
         try {
             const response = await fetch(webhookUrl, {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(data),
             });
 
             if (response.ok) {
                 setFeedback({ message: 'Obrigado pelo seu contato! Retornaremos em breve.', type: 'success' });
                 e.target.reset();
+                setWhatsapp('');
+                setCountryCode('+55');
             } else {
                 throw new Error('Falha ao enviar a mensagem.');
             }
@@ -206,7 +241,30 @@ const Contact = () => {
                         </div>
                         <div className="mb-4">
                             <label htmlFor="email" className="block text-gray-300 mb-2">Seu Email</label>
-                            <input type="email" id="email" name="email" className="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-sky-500" required />
+                            <input type="email" id="email" name="email" className="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-sky-500" required pattern="[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,4}$" />
+                        </div>
+                        <div className="mb-4">
+                            <label htmlFor="whatsapp" className="block text-gray-300 mb-2">WhatsApp</label>
+                            <div className="flex">
+                                <select 
+                                    name="country_code" 
+                                    value={countryCode} 
+                                    onChange={(e) => setCountryCode(e.target.value)}
+                                    className="bg-slate-700 border border-slate-600 rounded-l-lg px-3 text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                                >
+                                    {countryCodes.map(c => <option key={c.country} value={c.code}>{c.country} {c.code}</option>)}
+                                </select>
+                                <input 
+                                    type="tel" 
+                                    id="whatsapp" 
+                                    name="whatsapp_number"
+                                    value={whatsapp}
+                                    onChange={handleWhatsappChange}
+                                    placeholder="(XX) XXXXX-XXXX"
+                                    className="w-full bg-slate-700 border border-slate-600 rounded-r-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-sky-500" 
+                                    required 
+                                />
+                            </div>
                         </div>
                         <div className="mb-6">
                             <label htmlFor="message" className="block text-gray-300 mb-2">Mensagem</label>
@@ -253,5 +311,3 @@ export default function App() {
         </div>
     );
 }
-
-
