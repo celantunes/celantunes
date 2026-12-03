@@ -1,5 +1,932 @@
 @tailwind base;
-
 @tailwind components;
-
 @tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 110px;
+}
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #0F252A;
+    color: #CBD5D4;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+    color: #F4EFEA;
+  }
+}
+
+/* Custom Scrollbar - Dark Slate Teal & Champagne Gold */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0F252A;
+}
+::-webkit-scrollbar-thumb {
+  background: #1B3B42;
+  border-radius: 5px;
+  border: 2px solid #0F252A;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C8A76B;
+}
+
+/* Glassmorphism Styles - Slate Teal & Gold Borders */
+.glass-panel {
+  background: rgba(15, 37, 42, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(200, 167, 107, 0.22);
+}
+
+.glass-pill {
+  background: rgba(15, 37, 42, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(200, 167, 107, 0.28);
+}
+
+.glass-input {
+  background: rgba(27, 59, 66, 0.35);
+  border: 1px solid rgba(200, 167, 107, 0.25);
+  color: #F4EFEA;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.glass-input:focus {
+  background: rgba(27, 59, 66, 0.6);
+  border-color: #C8A76B;
+  box-shadow: 0 0 16px rgba(200, 167, 107, 0.25);
+}
+
+/* 3D and Perspective utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.perspective-2000 {
+  perspective: 2000px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* Keyframe Animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(1deg);
+  }
+}
+
+@keyframes float-delayed {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(15px) rotate(-1.5deg);
+  }
+}
+
+@keyframes orbit {
+  0% {
+    transform: rotate(0deg) translateX(40px) rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg) translateX(40px) rotate(-360deg);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes flow-line {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-float-slow {
+  animation: float 7s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-delayed 9s ease-in-out infinite;
+}
+
+.animate-orbit-slow {
+  animation: orbit 15s linear infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 8s ease-in-out infinite;
+}
+
+/* Pulso de borda elegante em Ouro Champanhe */
+@keyframes pulse-border {
+  0%, 100% {
+    box-shadow: 0 0 0 1px rgba(200, 167, 107, 0.15), 0 0 34px -12px rgba(200, 167, 107, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 1px rgba(200, 167, 107, 0.35), 0 0 48px -8px rgba(200, 167, 107, 0.45);
+  }
+}
+
+.animate-pulse-border {
+  animation: pulse-border 6s ease-in-out infinite;
+}
+
+.flow-dash-animation {
+  stroke-dasharray: 10;
+  animation: flow-line 2s linear infinite;
+}
+
+/* Divisória Ouro Champanhe Metálica com feixe de luz (Inspirada no Brand Book) */
+.gold-sheen-divider {
+  position: relative;
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent 0%, rgba(200, 167, 107, 0.2) 15%, #C8A76B 50%, rgba(200, 167, 107, 0.2) 85%, transparent 100%);
+}
+
+.gold-sheen-divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 160px;
+  height: 10px;
+  background: radial-gradient(ellipse at center, rgba(200, 167, 107, 0.85) 0%, rgba(200, 167, 107, 0) 70%);
+  filter: blur(3px);
+  pointer-events: none;
+}
+
+/* Glowing text & Metallic Gradients */
+.text-gradient-gold,
+.text-gradient-cyan-purple {
+  background: linear-gradient(135deg, #F4EFEA 0%, #E2D1B0 35%, #C8A76B 75%, #A68245 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-cyan {
+  background: linear-gradient(135deg, #F4EFEA 0%, #DFCA9B 55%, #C8A76B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-indigo {
+  background: linear-gradient(135deg, #DFCA9B 0%, #C8A76B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glow-gold {
+  box-shadow: 0 0 40px rgba(200, 167, 107, 0.25);
+}
+
+.glow-indigo {
+  box-shadow: 0 0 40px rgba(200, 167, 107, 0.18);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 40px rgba(27, 59, 66, 0.45);
+}
+
+/* Interactive Card Effects */
+.tilting-card-wrapper {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s, background-color 0.4s;
+}
+
+/* Spotlight que acompanha o cursor (ouro champanhe & slate teal) */
+.tilting-card-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 0;
+  transition: opacity 0.45s ease;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(200, 167, 107, 0.22),
+    rgba(27, 59, 66, 0.28) 45%,
+    transparent 70%
+  );
+}
+
+.tilting-card-wrapper:hover::before {
+  opacity: 1;
+}
+
+.tilting-card-wrapper > * {
+  position: relative;
+  z-index: 1;
+}
+
+.tilting-card-wrapper:hover {
+  border-color: rgba(200, 167, 107, 0.45);
+  box-shadow: 
+    0 30px 60px -15px rgba(10, 24, 28, 0.85), 
+    0 0 40px -5px rgba(200, 167, 107, 0.2),
+    0 0 20px -2px rgba(27, 59, 66, 0.25);
+}
+
+/* Botões magnéticos */
+.magnetic-cta {
+  will-change: transform;
+}
+
+/* Custom Nav link hover underline effect com Ouro Champanhe */
+.nav-link-underline {
+  position: relative;
+}
+.nav-link-underline::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background: linear-gradient(90deg, #C8A76B, #F4EFEA);
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-link-underline:hover::after {
+  width: 100%;
+}
+
+/* ============================================================
+   HERO — Retrato profissional integrado ao Slate Teal Profundo
+   ============================================================ */
+.hero-section {
+  isolation: isolate;
+}
+
+.hero-portrait {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-portrait-aura {
+  position: absolute;
+  top: -14%;
+  right: 0;
+  width: min(820px, 74%);
+  aspect-ratio: 1 / 1;
+  z-index: 0;
+  background: radial-gradient(
+    circle at 55% 42%,
+    rgba(200, 167, 107, 0.18) 0%,
+    rgba(27, 59, 66, 0.32) 36%,
+    rgba(15, 37, 42, 0) 68%
+  );
+  filter: blur(28px);
+}
+
+.hero-portrait-frame {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(61%, 940px);
+  height: 100%;
+  z-index: 1;
+  will-change: transform;
+}
+
+.hero-portrait-frame picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 53% 6%;
+  opacity: 0.62;
+  filter: saturate(0.88) contrast(1.06) brightness(0.92);
+  -webkit-mask-image: radial-gradient(112% 92% at 56% 30%, #000 36%, rgba(0, 0, 0, 0.55) 60%, transparent 86%);
+  mask-image: radial-gradient(112% 92% at 56% 30%, #000 36%, rgba(0, 0, 0, 0.55) 60%, transparent 86%);
+}
+
+.hero-portrait-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    linear-gradient(
+      90deg,
+      #0F252A 0%,
+      rgba(15, 37, 42, 0.95) 24%,
+      rgba(15, 37, 42, 0.72) 40%,
+      rgba(15, 37, 42, 0.3) 56%,
+      rgba(15, 37, 42, 0.05) 72%,
+      rgba(15, 37, 42, 0.15) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(15, 37, 42, 0.72) 0%,
+      rgba(15, 37, 42, 0) 20%,
+      rgba(15, 37, 42, 0) 58%,
+      rgba(15, 37, 42, 0.88) 88%,
+      #0F252A 100%
+    );
+}
+
+.hero-portrait-caption {
+  position: absolute;
+  right: 2.5rem;
+  bottom: 1.5rem;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(203, 213, 212, 0.75);
+}
+
+/* Desloca o holograma para não cobrir o rosto do retrato */
+@media (min-width: 1024px) {
+  .hero-visual-offset {
+    transform: translateY(44px) scale(0.86);
+    transform-origin: center top;
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero-visual-offset {
+    transform: translateY(56px) scale(0.95);
+    transform-origin: center top;
+  }
+}
+
+/* Tablets: hero em coluna única, retrato como presença sutil ao fundo */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero-portrait-frame {
+    width: 62%;
+  }
+
+  .hero-portrait-frame img {
+    opacity: 0.3;
+  }
+
+  .hero-portrait-veil {
+    background:
+      linear-gradient(
+        90deg,
+        #0F252A 0%,
+        rgba(15, 37, 42, 0.94) 30%,
+        rgba(15, 37, 42, 0.8) 50%,
+        rgba(15, 37, 42, 0.4) 75%,
+        rgba(15, 37, 42, 0.25) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(15, 37, 42, 0.7) 0%,
+        rgba(15, 37, 42, 0) 25%,
+        rgba(15, 37, 42, 0) 60%,
+        rgba(15, 37, 42, 0.9) 92%,
+        #0F252A 100%
+      );
+  }
+}
+
+.hero-portrait-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #C8A76B;
+  box-shadow: 0 0 10px rgba(200, 167, 107, 0.9);
+}
+
+/* Indicador de scroll Ouro Champanhe */
+.scroll-cue {
+  display: block;
+  width: 1px;
+  height: 44px;
+  background: linear-gradient(to bottom, rgba(200, 167, 107, 0.85), rgba(200, 167, 107, 0));
+  transform-origin: top;
+  animation: scroll-cue 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes scroll-cue {
+  0% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  65% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-portrait-frame {
+    width: 100%;
+  }
+
+  .hero-portrait-frame img {
+    object-position: 56% 0%;
+    opacity: 0.4;
+    -webkit-mask-image: radial-gradient(120% 82% at 62% 22%, #000 38%, rgba(0, 0, 0, 0.5) 64%, transparent 92%);
+    mask-image: radial-gradient(120% 82% at 62% 22%, #000 38%, rgba(0, 0, 0, 0.5) 64%, transparent 92%);
+  }
+
+  .hero-portrait-veil {
+    background:
+      linear-gradient(180deg, rgba(15, 37, 42, 0.42) 0%, rgba(15, 37, 42, 0.74) 38%, rgba(15, 37, 42, 0.92) 72%, #0F252A 100%),
+      linear-gradient(90deg, rgba(15, 37, 42, 0.66), rgba(15, 37, 42, 0.28));
+  }
+
+  .hero-portrait-caption {
+    display: none;
+  }
+}
+
+/* ============================================================
+   ACESSIBILIDADE — atalho para o conteúdo principal
+   ============================================================ */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 50%;
+  transform: translate(-50%, -220%);
+  z-index: 100;
+  background: #C8A76B;
+  color: #0F252A;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  box-shadow: 0 12px 30px -10px rgba(200, 167, 107, 0.6);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.skip-link:focus {
+  transform: translate(-50%, 0);
+}
+
+/* ============================================================
+   WHATSAPP — contato direto flutuante
+   ============================================================ */
+.whatsapp-float {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 35;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(145deg, #25d366 0%, #12a05c 55%, #0f766e 100%);
+  box-shadow:
+    0 14px 32px -10px rgba(37, 211, 102, 0.65),
+    0 0 0 1px rgba(255, 255, 255, 0.14) inset;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, bottom 0.45s ease;
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow:
+    0 20px 40px -12px rgba(37, 211, 102, 0.75),
+    0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+}
+
+/* Mantém o botão acima do banner de consentimento */
+.whatsapp-float--raised {
+  bottom: calc(12.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 768px) {
+  .whatsapp-float--raised {
+    bottom: 8.5rem;
+  }
+}
+
+.whatsapp-float-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid rgba(37, 211, 102, 0.55);
+  animation: whatsapp-pulse 2.8s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes whatsapp-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+.whatsapp-float-label {
+  position: absolute;
+  right: calc(100% + 0.6rem);
+  white-space: nowrap;
+  background: rgba(15, 37, 42, 0.96);
+  border: 1px solid rgba(200, 167, 107, 0.3);
+  color: #F4EFEA;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  opacity: 0;
+  transform: translateX(6px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.whatsapp-float:hover .whatsapp-float-label,
+.whatsapp-float:focus-visible .whatsapp-float-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (max-width: 420px) {
+  .whatsapp-float-label {
+    display: none;
+  }
+}
+
+/* ============================================================
+   CONSENTIMENTO (LGPD) — Warm Slate Teal & Gold
+   ============================================================ */
+.consent-banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 55;
+  display: flex;
+  justify-content: center;
+  padding: 0.75rem 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
+  pointer-events: none;
+}
+
+.consent-banner-inner {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 64rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1rem 1.1rem;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(200, 167, 107, 0.25);
+  background: rgba(15, 37, 42, 0.96);
+  box-shadow:
+    0 -12px 48px -18px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(200, 167, 107, 0.08) inset;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  animation: consent-in 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes consent-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 768px) {
+  .consent-banner {
+    padding: 1.25rem;
+  }
+
+  .consent-banner-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 0.95rem 1.25rem;
+  }
+}
+
+.consent-banner-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  color: #C8A76B;
+  background: rgba(200, 167, 107, 0.12);
+  border: 1px solid rgba(200, 167, 107, 0.28);
+}
+
+.consent-banner-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+  .consent-banner {
+    padding: 0.5rem 0.75rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .consent-banner-inner {
+    gap: 0.7rem;
+    padding: 0.8rem 0.9rem 0.9rem;
+  }
+
+  .consent-banner-inner p {
+    font-size: 0.76rem;
+    line-height: 1.5;
+  }
+
+  .consent-banner-icon {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+
+  .consent-banner-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.45rem;
+  }
+
+  .consent-btn {
+    padding: 0.55rem 0.6rem;
+    font-size: 0.72rem;
+  }
+}
+
+.consent-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  transition: background-color 0.25s ease, filter 0.25s ease, transform 0.25s ease;
+  white-space: nowrap;
+}
+
+.consent-btn--primary {
+  color: #0F252A;
+  background: linear-gradient(90deg, #C8A76B 0%, #DFCA9B 100%);
+}
+
+.consent-btn--primary:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.consent-btn--ghost {
+  color: #F4EFEA;
+  background: rgba(27, 59, 66, 0.35);
+  border: 1px solid rgba(200, 167, 107, 0.25);
+}
+
+.consent-btn--ghost:hover {
+  background: rgba(27, 59, 66, 0.6);
+}
+
+/* Modal de privacidade */
+.privacy-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(15, 37, 42, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.privacy-dialog {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 42rem;
+  max-height: 88vh;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(200, 167, 107, 0.28);
+  background: #0F252A;
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.9);
+  animation: consent-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.privacy-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid rgba(200, 167, 107, 0.2);
+  background: rgba(27, 59, 66, 0.6);
+}
+
+.privacy-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  color: #CBD5D4;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(200, 167, 107, 0.2);
+  transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+.privacy-close:hover {
+  color: #F4EFEA;
+  background: rgba(200, 167, 107, 0.2);
+}
+
+.privacy-dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.25rem 1.35rem 1.5rem;
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: #CBD5D4;
+}
+
+.privacy-dialog-body h3 {
+  margin-bottom: 0.2rem;
+  color: #F4EFEA;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.privacy-dialog-body section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.privacy-dialog-body strong {
+  color: #F4EFEA;
+  font-weight: 600;
+}
+
+.privacy-dialog-body code {
+  padding: 0.05rem 0.3rem;
+  border-radius: 0.3rem;
+  background: rgba(27, 59, 66, 0.5);
+  color: #DFCA9B;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+}
+
+.privacy-inline-link {
+  color: #C8A76B;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.privacy-whatsapp-link {
+  align-self: flex-start;
+  margin-top: 0.4rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(37, 211, 102, 0.32);
+  background: rgba(37, 211, 102, 0.12);
+  color: #4ade80;
+  font-size: 0.75rem;
+  font-weight: 700;
+  transition: background-color 0.25s ease;
+}
+
+.privacy-whatsapp-link:hover {
+  background: rgba(37, 211, 102, 0.22);
+}
+
+/* Campo-armadilha anti-spam */
+.hp-field {
+  position: absolute !important;
+  left: -9999px !important;
+  top: 0 !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+@keyframes consent-out {
+  to {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Foco visível consistente com Ouro Champanhe */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid rgba(200, 167, 107, 0.75);
+  outline-offset: 3px;
+}
+
+/* Respeita quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow,
+  .animate-float-delayed,
+  .animate-pulse-glow,
+  .animate-pulse-border,
+  .animate-orbit-slow,
+  .flow-dash-animation,
+  .scroll-cue,
+  .animate-ping {
+    animation: none !important;
+  }
+  .tilting-card-wrapper,
+  .magnetic-cta {
+    transition: none;
+  }
+  .whatsapp-float-pulse,
+  .consent-banner-inner,
+  .privacy-dialog {
+    animation: none !important;
+  }
+  .consent-banner-inner,
+  .privacy-dialog,
+  .consent-btn,
+  .whatsapp-float,
+  .skip-link {
+    transition: none !important;
+  }
+}

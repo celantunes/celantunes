@@ -6,6 +6,13 @@ import reportWebVitals from './reportWebVitals';
 
 const container = document.getElementById('root');
 const root = createRoot(container);
+
+// Evita que o navegador restaure o scroll em reloads: cada rota começa no topo
+// (âncoras continuam funcionando normalmente).
+if ('scrollRestoration' in window.history) {
+  window.history.scrollRestoration = 'manual';
+}
+
 root.render(<App />);
 
 // If you want to start measuring performance in your app, pass a function
