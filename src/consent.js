@@ -2,7 +2,12 @@
 // O GA só é inicializado depois de um "aceitar" explícito do visitante.
 
 export const CONSENT_KEY = 'celantunes.consent.v1';
-export const GA_MEASUREMENT_ID = process.env.REACT_APP_GA_MEASUREMENT_ID || '';
+const runtimeEnv = (typeof window !== 'undefined' && window.__ENV__) || {};
+export const GA_MEASUREMENT_ID = (
+  runtimeEnv.GA_MEASUREMENT_ID ||
+  process.env.REACT_APP_GA_MEASUREMENT_ID ||
+  ''
+).trim();
 // O consentimento é renovado a cada 12 meses.
 const CONSENT_MAX_AGE_MS = 365 * 24 * 60 * 60 * 1000;
 
@@ -84,4 +89,13 @@ export function revokeAnalytics() {
 export function trackEvent(name, params = {}) {
   if (!analyticsLoaded || typeof window.gtag !== 'function') return;
   window.gtag('event', name, params);
+}
+
+// Registra navegação entre rotas da SPA após o carregamento inicial.
+export function trackPageView(pagePath, pageTitle) {
+  if (!analyticsLoaded || !GA_MEASUREMENT_ID || typeof window.gtag !== 'function') return;
+  window.gtag('event', 'page_view', {
+    page_path: pagePath,
+    page_title: pageTitle || document.title
+  });
 }

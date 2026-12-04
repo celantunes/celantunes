@@ -8,21 +8,29 @@
     <link rel="apple-touch-icon" sizes="180x180" href="%PUBLIC_URL%/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0F252A" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="CelAntunes Tecnologia Comercio LTDA (ARCA Intelligence)" />
+    <meta
+      name="keywords"
+      content="CTO sob demanda, consultoria de TI independente, governança de TI, arquitetura de soluções, automação comercial, inteligência artificial para empresas, integração ERP CRM, seleção de fornecedores TI, ARCA Intelligence, CelAntunes Tecnologia"
+    />
     <meta
       name="description"
-      content="ARCA Intelligence (Celantunes) — CTO sob Demanda e Arquitetura de TI. Organização de processos, integração de sistemas atuais, automação comercial com IA e seleção independente de fornecedores com foco em ROI."
+      content="ARCA Intelligence (CelAntunes Tecnologia) — CTO sob Demanda e Arquitetura de TI. Organização de processos, integração de sistemas atuais, automação comercial com IA e seleção independente de fornecedores com foco em ROI."
     />
+    <link rel="canonical" id="canonical-link" href="https://arcaintelligence.net/" />
 
     <!-- Open Graph / Redes sociais -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://arcaintelligence.net/" />
     <meta property="og:site_name" content="ARCA Intelligence" />
     <meta property="og:title" content="ARCA Intelligence | CTO sob Demanda, Governança de TI e Arquitetura de Soluções" />
     <meta
       property="og:description"
       content="Liderança técnica independente para estruturar a TI da sua empresa: organização de processos, integração de sistemas atuais, atendimento com IA e seleção imparcial de fornecedores com foco em ROI."
     />
-    <meta property="og:image" content="%PUBLIC_URL%/logo-arca.jpg" />
+    <meta property="og:image" content="https://arcaintelligence.net/og-celantunes.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -33,7 +41,7 @@
       name="twitter:description"
       content="Governança de TI, integração de sistemas atuais, atendimento com IA e seleção independente de fornecedores com foco em ROI."
     />
-    <meta name="twitter:image" content="%PUBLIC_URL%/og-celantunes.jpg" />
+    <meta name="twitter:image" content="https://arcaintelligence.net/og-celantunes.jpg" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,26 +59,61 @@
     />
 
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <script src="%PUBLIC_URL%/env-config.js"></script>
     <title>ARCA Intelligence | Conselheiro Estratégico & Arquiteto de TI (CTO sob Demanda)</title>
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "name": "ARCA Intelligence",
-        "legalName": "CelAntunes Tecnologia Comercio LTDA",
-        "taxID": "58.881.369/0001-05",
-        "description": "Consultoria independente de tecnologia: CTO sob demanda, governança de TI, modernização de sistemas legados, automação comercial com IA e seleção imparcial de fornecedores com foco em ROI.",
-        "areaServed": "BR",
-        "knowsAbout": [
-          "Governança de TI",
-          "Arquitetura de Soluções",
-          "Modernização de Sistemas Legados",
-          "Automação Comercial",
-          "Inteligência Artificial aplicada a negócios",
-          "Seleção de Fornecedores e RFP"
-        ],
-        "priceRange": "$$"
+        "@graph": [
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://arcaintelligence.net/#organization",
+            "name": "ARCA Intelligence",
+            "alternateName": "Celantunes",
+            "legalName": "CelAntunes Tecnologia Comercio LTDA",
+            "taxID": "58.881.369/0001-05",
+            "url": "https://arcaintelligence.net/",
+            "logo": "https://arcaintelligence.net/logo-arca.jpg",
+            "image": "https://arcaintelligence.net/og-celantunes.jpg",
+            "telephone": "+55-41-8425-8396",
+            "description": "Consultoria independente de tecnologia: CTO sob demanda, governança de TI, modernização de sistemas legados, automação comercial com IA e seleção imparcial de fornecedores com foco em ROI.",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Brazil"
+            },
+            "sameAs": [
+              "https://celantunestecnologia.net"
+            ],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+55-41-8425-8396",
+              "contactType": "sales",
+              "areaServed": "BR",
+              "availableLanguage": ["Portuguese"]
+            },
+            "knowsAbout": [
+              "CTO sob Demanda",
+              "Governança de TI",
+              "Arquitetura de Soluções",
+              "Modernização de Sistemas Legados",
+              "Automação Comercial",
+              "Inteligência Artificial aplicada a negócios",
+              "Seleção de Fornecedores e RFP"
+            ],
+            "priceRange": "$$"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://arcaintelligence.net/#website",
+            "url": "https://arcaintelligence.net/",
+            "name": "ARCA Intelligence",
+            "inLanguage": "pt-BR",
+            "publisher": {
+              "@id": "https://arcaintelligence.net/#organization"
+            }
+          }
+        ]
       }
     </script>
   </head>

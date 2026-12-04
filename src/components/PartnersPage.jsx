@@ -585,20 +585,36 @@ export default function PartnersPage({ onOpenPrivacy }) {
     const previousTitle = document.title;
     const meta = document.querySelector('meta[name="description"]');
     const previousDescription = meta ? meta.getAttribute('content') : null;
+    const canonical = document.querySelector('link[rel="canonical"]');
+    const previousCanonical = canonical ? canonical.getAttribute('href') : null;
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    const previousOgTitle = ogTitle ? ogTitle.getAttribute('content') : null;
+    const ogDescription = document.querySelector('meta[property="og:description"]');
+    const previousOgDescription = ogDescription ? ogDescription.getAttribute('content') : null;
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    const previousOgUrl = ogUrl ? ogUrl.getAttribute('content') : null;
 
-    document.title = 'Programa de Parceiros | ARCA Intelligence';
-    if (meta) {
-      meta.setAttribute(
-        'content',
-        'Cadastre seu perfil de desenvolvedor, especialista em automação, marketing digital, SaaS ou outra especialidade para futuras parcerias em projetos de clientes da ARCA Intelligence.'
-      );
-    }
+    const partnerTitle = 'Programa de Parceiros | ARCA Intelligence';
+    const partnerDescription =
+      'Cadastre seu perfil de desenvolvedor, especialista em automação, marketing digital, SaaS ou outra especialidade para futuras parcerias em projetos de clientes da ARCA Intelligence.';
+    const partnerUrl = 'https://arcaintelligence.net/parceiros';
+
+    document.title = partnerTitle;
+    if (meta) meta.setAttribute('content', partnerDescription);
+    if (canonical) canonical.setAttribute('href', partnerUrl);
+    if (ogTitle) ogTitle.setAttribute('content', partnerTitle);
+    if (ogDescription) ogDescription.setAttribute('content', partnerDescription);
+    if (ogUrl) ogUrl.setAttribute('content', partnerUrl);
 
     window.scrollTo(0, 0);
 
     return () => {
       document.title = previousTitle;
       if (meta && previousDescription) meta.setAttribute('content', previousDescription);
+      if (canonical && previousCanonical) canonical.setAttribute('href', previousCanonical);
+      if (ogTitle && previousOgTitle) ogTitle.setAttribute('content', previousOgTitle);
+      if (ogDescription && previousOgDescription) ogDescription.setAttribute('content', previousOgDescription);
+      if (ogUrl && previousOgUrl) ogUrl.setAttribute('content', previousOgUrl);
     };
   }, []);
 

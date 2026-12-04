@@ -19,7 +19,7 @@ import {
 import { WhatsAppIcon, WhatsAppFloat, whatsappLink, WHATSAPP_DISPLAY } from './components/WhatsApp';
 import { ConsentBanner, PrivacyModal } from './components/Consent';
 import PartnersPage from './components/PartnersPage';
-import { readConsent, saveConsent, loadAnalytics, revokeAnalytics, trackEvent } from './consent';
+import { readConsent, saveConsent, loadAnalytics, revokeAnalytics, trackEvent, trackPageView } from './consent';
 import { getRoute, PARTNERS_HREF } from './router';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -1461,6 +1461,7 @@ export default function App() {
   const [consent, setConsent] = useState(() => readConsent());
   const [preferencesOpen, setPreferencesOpen] = useState(false);
   const [privacyOpen, setPrivacyOpen] = useState(false);
+  const isFirstRouteRender = useRef(true);
 
   const showConsentBanner = !consent || preferencesOpen;
 
@@ -1480,6 +1481,19 @@ export default function App() {
     setPrivacyOpen(false);
     setPreferencesOpen(true);
   }, []);
+
+  useEffect(() => {
+    if (isFirstRouteRender.current) {
+      isFirstRouteRender.current = false;
+      return;
+    }
+    const pagePath = route === 'partners' ? '/parceiros' : '/';
+    const pageTitle =
+      route === 'partners'
+        ? 'Programa de Parceiros | ARCA Intelligence'
+        : 'ARCA Intelligence | Conselheiro Estratégico & Arquiteto de TI (CTO sob Demanda)';
+    trackPageView(pagePath, pageTitle);
+  }, [route]);
 
   useEffect(() => {
     if (!consent) return;
