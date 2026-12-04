@@ -124,16 +124,17 @@ export function PrivacyModal({ open, onClose, onOpenConsent }) {
 
         <div className="privacy-dialog-body">
           <p className="text-xs text-gray-400">
-            Última atualização: outubro de 2026. Este texto descreve como os dados enviados por este
+            Última atualização: dezembro de 2026. Este texto descreve como os dados enviados por este
             site são tratados, em linha com a Lei Geral de Proteção de Dados (Lei 13.709/2018).
           </p>
 
           <section>
             <h3>1. Quem trata os dados</h3>
             <p>
-              O tratamento é realizado por <strong>ARCA Intelligence (Celantunes — Consultoria Estratégica &amp;
-              Arquitetura de TI)</strong>, responsável pelo conteúdo deste site. Para qualquer
-              assunto relacionado a privacidade, o contato é feito diretamente pelo WhatsApp
+              O tratamento é realizado por <strong>CelAntunes Tecnologia Comercio LTDA</strong>,
+              inscrita no CNPJ sob o nº <strong>58.881.369/0001-05</strong>, atuando sob o nome
+              fantasia <strong>ARCA Intelligence</strong>, responsável pelo conteúdo deste site. Para
+              qualquer assunto relacionado à privacidade, o contato é feito diretamente pelo WhatsApp
               informado no rodapé.
             </p>
           </section>
@@ -141,10 +142,10 @@ export function PrivacyModal({ open, onClose, onOpenConsent }) {
           <section>
             <h3>2. Quais dados são coletados</h3>
             <p>
-              Apenas os dados que você decide enviar no formulário de diagnóstico:
-              nome e cargo, empresa, e-mail corporativo, WhatsApp, porte da empresa, principal
-              gargalo de TI e a descrição do momento atual. Também registro a data do envio e o
-              seu consentimento para este atendimento.
+              Apenas os dados que você decide enviar nos formulários de diagnóstico ou de parceria:
+              nome e cargo, empresa, e-mail corporativo, WhatsApp e as informações profissionais ou
+              sobre o momento atual da operação. Também registro a data do envio e o seu
+              consentimento para este atendimento.
             </p>
             <p>
               Se você autorizar o uso de análise, são coletados dados de navegação agregados

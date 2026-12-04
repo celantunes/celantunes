@@ -993,7 +993,7 @@ export default function PartnersPage({ onOpenPrivacy }) {
       <footer className="border-t border-[#C8A76B]/20 bg-[#0A1A1E] py-8">
         <div className="container mx-auto flex flex-col items-center justify-between gap-4 px-6 text-center md:flex-row md:text-left">
           <p className="text-xs font-light text-[#CBD5D4]/70">
-            &copy; {new Date().getFullYear()} ARCA Intelligence &amp; Celantunes. Todos os direitos reservados.
+            &copy; {new Date().getFullYear()} CelAntunes Tecnologia Comercio LTDA. Todos os direitos reservados.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <button

@@ -1405,7 +1405,7 @@ const Footer = ({ onOpenPrivacy, onOpenConsent }) => (
               <span className="block text-[10px] font-mono text-[#CBD5D4]/70">CELANTUNES // CTO SOB DEMANDA</span>
             </div>
           </a>
-          <p className="text-xs text-[#CBD5D4]/70 font-light">&copy; {new Date().getFullYear()} ARCA Intelligence & Celantunes. Todos os direitos reservados.</p>
+          <p className="text-xs text-[#CBD5D4]/70 font-light">&copy; {new Date().getFullYear()} CelAntunes Tecnologia Comercio LTDA. Todos os direitos reservados.</p>
         </div>
 
         {/* Lado Direito: contato direto e privacidade */}
