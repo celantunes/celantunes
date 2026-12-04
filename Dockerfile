@@ -1,16 +1,22 @@
-# Etapa 1: Build da aplicação React + Vite
+# Etapa 1: Build da aplicação React (Create React App)
 FROM node:20-alpine AS builder
 WORKDIR /app
 COPY package*.json ./
-RUN npm install
+RUN npm ci
 COPY . .
+
+# Variáveis opcionais embutidas no bundle durante o build (Build Arguments no EasyPanel)
+ARG REACT_APP_GA_MEASUREMENT_ID
+ARG REACT_APP_CONTACT_WEBHOOK_URL
+ARG REACT_APP_PARTNERS_WEBHOOK_URL
+
 RUN npm run build
 
 # Etapa 2: Servidor Nginx para arquivos estáticos
 FROM nginx:alpine
-# Copia o build gerado pelo Vite (pasta dist) para o Nginx
-COPY --from=builder /app/dist /usr/share/nginx/html
-# Configuração para suportar rotas do React Router (SPA)
+# Copia o build gerado pelo react-scripts (pasta build) para o Nginx
+COPY --from=builder /app/build /usr/share/nginx/html
+# Configuração para suportar rotas SPA (/ e /parceiros)
 RUN echo 'server { \
     listen 80; \
     location / { \
